@@ -1,28 +1,21 @@
 <script setup>
-import { ref } from 'vue';
-const emit = defineEmits(["login"])
-const userName = ref("Adrian");
 
-const login = () =>{
-    emit("login",userName.value)
-}
-// defineProps({
-//     msg: String,
-//     person: {
-//         sex: String,
-//         age: Number
-//     }
-// })
 </script>
 
 <template>
-     <div class="child">
-    <h2>Este es un componente hijo</h2>
-    <p>Nombre de usuario : {{ userName }}</p>
-    <button @click="login"> login</button>
+    <div class="child">
+        <slot name ="top"></slot>
+        <h2>Este es un componente hijo</h2>
+        <slot name ="button"></slot>
 
-  </div>
-    <!-- <h2>Este es el componente hijo</h2>
-    <p>{{ msg }}</p>
-    <div>{{ person.sex }} - {{ person.age }}</div> -->
+
+    </div>
 </template>
+
+<style>
+    .child {
+        border: 5px solid black;
+        margin: 10px;
+        padding: 10px;
+    }
+</style>
