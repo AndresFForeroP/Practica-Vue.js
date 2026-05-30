@@ -1,66 +1,42 @@
 <script setup>
+import { reactive } from 'vue';
 
-
-// import { computed, ref } from 'vue';
-// const userName = ref("Maria");
-// const nameLength = computed(() => {
-//   return userName.value.length
-// }) ;
-
-//  import ChildComponent from './components/ChildComponent.vue';
-
-
-import { ref, watch } from 'vue';
-const userName = ref({name: "Adrian"});
-const setName = () => {
-  userName.value.name = "Maria";
-}
-watch(userName, 
-(newValue,oldValue) => {
-  console.log("user name modified")
-  console.log(newValue);
-  console.log(oldValue);
-},
-{
-  inmediate: true,
-  deep: true
+const movie = reactive({
+  title: "",
+  duration: 0,
+  director: ""
 })
 
+const handleSumbit = () => {
+  if (!movie.title || !movie.duration || !movie.director) {
+    alert("Rellena todos los campños por favor");
+    return;
+  }
+  console.log(movie);
+}
 </script>
 
 <template>
-<!-- 
- <h1> slots </h1>
+  <h1>Forms</h1>
 
- <h2> Este es el componente padre</h2>
-
- <ChildComponent>
-  <h3>Contenido desde el padre como slot</h3>
- </ChildComponent>
-
- <ChildComponent>
-  <template v-slot:top>
-    <h1>contenido para el slot top</h1>
-  </template>
-  <template v-slot:button>
-    <h2>Contenido para el slot button</h2>
-  </template>
- </ChildComponent>
-
- <ChildComponent></ChildComponent> -->
+  <form @submit.prevent="handleSumbit" class="form">
+    <label for="title">Title</label>
+    <input v-model="movie.title" type="text" id="title">
+    <label for="duration"> Duration</label>
+    <input v-model="movie.duration" type="number" id="duration">
+    <label for="director">Director</label>
+    <input v-model="movie.director" type="text" id="director">
+    <button>Enviar</button>
+  </form>
 
 
-<!-- <input type="text" v-model="userName">
-<h1>Computed | Propiedades computadas</h1>
-<h2>hola {{ userName }}</h2>
-<h3>Tu nolmbre tiene {{ nameLength }} letras</h3> -->
-
-
-<h1>Watch | Vigilancia de cambios</h1>
-<h2>Hola {{ userName.name }}</h2>
-<button @click="setName">Cambiar de usuario</button>
 </template>
 
-<style>
 
+<style>
+  .form{
+    display:flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
 </style>
